@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et outil de recommandation de cultures.">
-  <title>Accueil — CartoDrone</title>
+  <meta name="description"
+    content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et recommandation de cultures.">
+  <title>Accueil | CartoDrone</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="index.html">CartoDrone</a>
+    <nav class="nav-bar" aria-label="Menu principal">
       <ul>
         <li><a href="index.html" aria-current="page">Accueil</a></li>
         <li><a href="pages/cartographie.html">Cartographie</a></li>
-        <li><a href="pages/fosse.html">Fosse pédologique</a></li>
-        <li><a href="pages/analyses.html">Analyses du sol</a></li>
+        <li><a href="pages/fosse.html">Fosse</a></li>
+        <li><a href="pages/analyses.html">Analyse</a></li>
         <li><a href="pages/recommandation.html">Recommandation</a></li>
         <li><a href="pages/a-propos.html">À propos</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
@@ -25,19 +26,59 @@
     </nav>
   </header>
 
-  <main>
-    <h1>CartoDrone</h1>
+  <main id="contenu">
+    <section class="hero hero-accueil">
+      <h1>CartoDrone</h1>
+      <p class="hero-grandtitre">Lire un sol depuis le ciel, puis le confirmer dans la terre.</p>
+      <p class="hero-texte">Un site pour le cours de pédologie : on cartographie une parcelle avec un drone, on ouvre
+        une fosse, on analyse le sol, puis on découvre quelles cultures peuvent y réussir.</p>
+      <div class="hero-boutons">
+        <a class="bouton" href="pages/recommandation.html">Tester la Recommandation</a>
+        <a class="bouton" href="pages/cartographie.html">Voir la cartographie</a>
+      </div>
+    </section>
 
-    <!-- TODO :
-      Présentez le projet et son intérêt : à quoi sert ce site, pour qui
-      (futurs élèves du cours de pédologie, agriculteurs), ce qu'on y apprend.
-      Donnez un accès direct aux trois catégories (cartographie, fosse,
-      analyses du sol) et à l'outil de recommandation.
-    -->
+    <section class="categories" aria-labelledby="titre-categories">
+      <h2 id="titre-categories">Trois façons de lire une parcelle</h2>
+      <p>Chaque méthode apporte une information que les deux autres ne donnent pas.</p>
+
+      <div class="cartes-categories">
+        <article class="carte carte-cartographie">
+          <img src="" alt="cartographie" width="96" height="96">
+          <h3>Cartographie</h3>
+          <p>Le drone photographie la parcelle, le GPS fixe les repères. On obtient une carte précise avec sa surface.
+          </p>
+          <a class="lien-carte" href="pages/cartographie.html">Explorer la cartographie</a>
+        </article>
+
+        <article class="carte carte-fosse">
+          <img src="" alt="Fosse pédologique" width="96" height="96">
+          <h3>Fosse pédologique</h3>
+          <p>Une fosse d'un mètre de profondeur révèle les couches du sol, leur couleur et leur histoire.</p>
+          <a class="lien-carte" href="pages/fosse.html">Descendre dans la fosse</a>
+        </article>
+
+        <article class="carte carte-analyse">
+          <img src="" alt="analyse physico-chimique du sol" width="96" height="96">
+          <h3>Analyse du sol</h3>
+          <p>Le laboratoire mesure le pH, l'azote, le phosphore, le potassium et la matière organique.</p>
+          <a class="lien-carte" href="pages/analyses.html">Lire les analyses</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="public" aria-labelledby="titre-public">
+      <h2 id="titre-public">Pour les étudiants et pour les agriculteurs</h2>
+      <p>Les étudiants apprennent la méthode complète, de la préparation du vol jusqu'à la lecture d'une analyse, en
+        passant par l'observation du profil pédologique grâce aux fosses pédologiques. Les agriculteurs gagnent une
+        réponse simple : cette culture peut-elle réussir sur mon sol, et combien d'engrais faut-il ajouter ?</p>
+      <a class="bouton" href="pages/recommandation.html">Choisir une culture</a>
+    </section>
   </main>
 
-  <footer>
+  <footer class="pied-de-page">
     <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>
