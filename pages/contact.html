@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Contactez l'auteur du projet CartoDrone pour une question ou une demande de conseil.">
-  <title>Contact — CartoDrone</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description"
+    content="Contactez l'auteur du projet CartoDrone pour une question ou un conseil sur votre parcelle.">
+  <title>Contact | CartoDrone</title>
+  <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <nav class="nav-bar" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyse</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
@@ -25,19 +27,56 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Contact</h1>
+  <main id="contenu">
+    <section class="contact" aria-labelledby="titre-contact">
+      <h1 id="titre-contact">Contact</h1>
+      <p>Une question sur le site, un conseil pour votre parcelle.</p>
 
-    <!-- TODO :
-      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
-      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
-      culture concernée…). Chaque champ a son <label>. La validation et les
-      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
-    -->
+      <form id="formulaire-contact" class="formulaire-contact" novalidate>
+        <div class="champ">
+          <label for="nom">Nom *</label>
+          <input id="nom" name="nom" type="text" autocomplete="name">
+          <p id="erreur-nom" class="erreur"></p>
+        </div>
+
+        <div class="champ">
+          <label for="courriel">Adresse e-mail *</label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email">
+          <p id="erreur-courriel" class="erreur"></p>
+        </div>
+
+        <div class="champ">
+          <label for="profil">Votre profil *</label>
+          <select id="profil" name="profil">
+            <option value="">Choisir</option>
+            <option value="Étudiant">Étudiant</option>
+            <option value="Enseignant">Enseignant</option>
+            <option value="Agriculteur">Agriculteur</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <p id="erreur-profil" class="erreur"></p>
+        </div>
+
+        <div class="champ">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p id="erreur-message" class="erreur"></p>
+        </div>
+
+        <button class="bouton" type="submit">Envoyer</button>
+      </form>
+
+      <div id="confirmation" class="confirmation" hidden>
+        <h2>Message prêt</h2>
+        <p>Merci, votre message est prêt.</p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+
+  <footer class="pied-de-page">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>

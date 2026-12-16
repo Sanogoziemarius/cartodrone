@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
-  <title>Analyses du sol — CartoDrone</title>
+  <meta name="description"
+    content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et recommandation de cultures.">
+  <title>Analyse | CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <nav class="nav-bar" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html" aria-current="page">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html" aria-current="page">Analyse</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -25,19 +27,48 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Analyses du sol</h1>
+  <main id="contenu">
+    <section class="hero hero-analyse">
+      <h1>Les analyses du sol</h1>
+      <p class="hero-texte">Des échantillons prélevés dans la fosse partent au laboratoire. Cinq mesures décrivent la
+        fertilité de la parcelle.</p>
+    </section>
 
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
+    <section class="resultats" aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats">Les résultats</h2>
+      <p>L'analyse physico-chimique des échantillons prélevés donne des informations sur le pH, l'azote, le phosphore,
+        le potassium et la matière organique.</p>
+
+      <div class="photos-resultats">
+        <figure class="photo-ph">
+          <img src="" alt="Bandelette de mesure du pH plantée dans de la terre" width="400" height="500">
+          <figcaption>pH du sol</figcaption>
+        </figure>
+        <figure class="photo-azote">
+          <img src="" alt="Illustration de bactéries et de molécules d'azote autour d'une boule de terre" width="400"
+            height="250">
+          <figcaption>Azote (N)</figcaption>
+        </figure>
+        <figure class="photo-potassium">
+          <img src="" alt="Morceau de potassium dans une boîte de verre" width="400" height="250">
+          <figcaption>Potassium (K2O)</figcaption>
+        </figure>
+        <figure class="photo-phosphore">
+          <img src="" alt="Tas de poudre rouge de phosphore" width="400" height="250">
+          <figcaption>Phosphore (P2O5)</figcaption>
+        </figure>
+        <figure class="photo-matiere-organique">
+          <img src="" alt="Débris de feuilles et de matière organique en décomposition" width="400" height="250">
+          <figcaption>Matière organique</figcaption>
+        </figure>
+      </div>
+      <button id="voir-details-analyses" class="bouton-savoir-plus" type="button">En savoir plus</button>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>
