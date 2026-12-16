@@ -1,23 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Réaliser une fosse pédologique et lire les horizons du sol : méthode, observations et photos de terrain.">
-  <title>Fosse pédologique — CartoDrone</title>
+  <meta name="description"
+    content="Comment creuser et lire une fosse pédologique : les horizons du sol et les gestes à suivre.">
+  <title>Fosse pédologique | CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <nav class="nav-bar" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html" aria-current="page">Fosse</a></li>
+        <li><a href="analyses.html">Analyse</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -25,19 +27,109 @@
     </nav>
   </header>
 
-  <main>
-    <h1>La fosse pédologique</h1>
+  <main id="contenu">
+    <section class="hero hero-fosse">
+      <h1>Lire le sol dans une fosse</h1>
+      <p class="hero-texte">Une fosse pédologique est un trou d'environ un mètre de profondeur. Sa paroi montre les
+        couches du sol, appelées horizons, de la surface jusqu'à la roche. Chaque couche possède ses propres
+        caractéristiques : couleur, texture, épaisseur et présence de racines. Leur observation permet de comprendre la
+        composition du sol, son évolution et sa capacité à favoriser le développement des plantes.</p>
+      <div class="hero-boutons">
+        <a class="bouton" href="#profil-sol">Explorer la fosse</a>
+      </div>
+    </section>
 
-    <!-- TODO :
-      Expliquez comment réaliser une fosse pédologique et décrivez les horizons
-      observés (profondeur, couleur, texture, structure, racines), avec vos photos,
-      votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-fosse.md.
-    -->
+    <section id="profil-sol" class="profil-sol" aria-labelledby="titre-profil">
+      <h2 id="titre-profil">Le profil du sol</h2>
+      <p>Choisissez un horizon pour découvrir ses caractéristiques. Chaque couche possède une composition et des
+        propriétés qui varient selon sa profondeur.</p>
+
+      <div class="profil-mise-en-page">
+        <div class="profil">
+          <ul class="profil-echelle" aria-hidden="true">
+            <li>0 cm</li>
+            <li>40 cm</li>
+            <li>80 cm</li>
+            <li>120 cm</li>
+          </ul>
+          <div id="profil-colonne" class="profil-colonne" role="group"
+            aria-label="Horizons du sol, de la surface vers la profondeur">
+            <button class="horizon horizon-a" type="button" aria-pressed="true" data-horizon="A"><strong>A</strong> 0 à
+              20 cm</button>
+            <button class="horizon horizon-b" type="button" aria-pressed="false" data-horizon="B"><strong>B</strong> 20
+              à 55 cm</button>
+            <button class="horizon horizon-bc" type="button" aria-pressed="false" data-horizon="BC"><strong>BC</strong>
+              55 à 90 cm</button>
+            <button class="horizon horizon-c" type="button" aria-pressed="false" data-horizon="C"><strong>C</strong> 90
+              à 120 cm</button>
+          </div>
+        </div>
+
+        <div id="horizon-details" class="horizon-details" aria-live="polite">
+          <h3>Horizon A : Horizon de surface</h3>
+          <p>Riche en matière organique et très actif : vers de terre, petits insectes. C'est la couche qui nourrit les
+            jeunes plantes.</p>
+          <dl>
+            <dt>Profondeur</dt>
+            <dd>0 à 20 cm</dd>
+            <dt>Épaisseur</dt>
+            <dd>20 cm</dd>
+            <dt>Couleur</dt>
+            <dd>Brun foncé (10YR 3/3)</dd>
+            <dt>Texture</dt>
+            <dd>sablo-limoneuse</dd>
+            <dt>Structure</dt>
+            <dd>Grumeleuse</dd>
+            <dt>Racines</dt>
+            <dd>Abondantes</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="etapes" aria-labelledby="titre-gestes">
+      <h2 id="titre-gestes">Creuser une fosse en cinq gestes</h2>
+      <div class="cartes-etapes">
+        <article class="carte-etape">
+          <h3>1. Choisir l'emplacement</h3>
+          <p>Prenez un endroit représentatif de la parcelle, loin des chemins, des arbres et des zones piétinées. Notez
+            sa position au GPS.</p>
+        </article>
+        <article class="carte-etape">
+          <h3>2. Creuser</h3>
+          <p>Ouvrez un trou rectangulaire dont une face reste verticale et intacte. Posez la terre de surface d'un côté
+            et la terre profonde de l'autre, pour reboucher dans le bon ordre.</p>
+        </article>
+        <article class="carte-etape">
+          <h3>3. Nettoyer la paroi</h3>
+          <p>Dégagez la face d'observation avec un couteau, sans la lisser, pour garder visible la structure du sol.</p>
+        </article>
+        <article class="carte-etape">
+          <h3>4. Décrire les horizons</h3>
+          <p>Repérez les limites entre couches. Pour chacune, notez la profondeur, la couleur, la texture au toucher, la
+            structure et les racines.</p>
+        </article>
+        <article class="carte-etape">
+          <h3>5. Prélever</h3>
+          <p>Prélevez les échantillons en commençant par le bas, pour ne pas salir les couches profondes avec la terre
+            de surface. Rebouchez ensuite la fosse.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="video" aria-labelledby="titre-video">
+      <h2 id="titre-video" class="visuellement-cache">Capsule vidéo : réaliser une fosse pédologique</h2>
+      <video controls preload="none" poster="">
+        <source src="" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo.
+      </video>
+      <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>
