@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Cartographier une parcelle agricole avec un drone et un GPS : planification de la mission, collecte et traitement des données.">
-  <title>Cartographie — CartoDrone</title>
+  <meta name="description"
+    content="Comment un drone et un GPS cartographient une parcelle : carte, plan de vol et calcul de la surface.">
+  <title>Cartographie | CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <nav class="menu" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyse</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -25,19 +26,156 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Cartographie de la parcelle par drone</h1>
+  <main id="contenu">
+    <section class="hero hero-cartographie">
+      <h1>Cartographier la parcelle</h1>
+      <p class="hero-texte">Un GPS fixe les repères au sol. Un drone prend des centaines de photos en suivant des lignes
+        parallèles. Un logiciel les assemble en une carte que l'on peut mesurer.</p>
+      <div class="hero-boutons">
+        <a class="bouton" href="#planifier-vol">Simulation de vol</a>
+      </div>
+    </section>
 
-    <!-- TODO :
-      Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
-      planification de la mission, collecte, traitement, carte obtenue et surface.
-      Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-cartographie.md.
-    -->
+    <section class="section-carte" aria-labelledby="titre-carte">
+      <h2 id="titre-carte">La carte de la parcelle</h2>
+      <figure class="carte-parcelle">
+        <img src="" alt="Carte de la parcelle réalisée avec QGIS à partir des photos du drone">
+        <figcaption>Carte de la parcelle réalisée avec QGIS.</figcaption>
+      </figure>
+    </section>
+
+    <section class="etapes" aria-labelledby="titre-photo-carte">
+      <h2 id="titre-photo-carte">De la photo à la carte</h2>
+      <div class="cartes-images">
+        <article class="carte-image carte-reperes">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>Relever des repères</h3>
+            <p>Avant ou pendant le vol, on mesure des points GPS précis (P1 à P5) aux coins du terrain. Ces repères
+              permettent de placer la carte au bon endroit sur la Terre et de faire des mesures fiables (distances,
+              surfaces).</p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+        <article class="carte-image carte-plan-vol">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>Tracer le plan de vol</h3>
+            <p>Le drone suit un chemin en bandes parallèles. Plus le drone vole bas, plus l'image montre de petits
+              détails, mais il doit faire plus d'allers-retours et le vol dure plus longtemps.</p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+        <article class="carte-image carte-assemblage">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>Assembler la carte</h3>
+            <p>Le drone prend des photos qui se chevauchent, les unes après les autres. Ce chevauchement évite les trous
+              dans l'image et aide l'ordinateur à reconnaître les mêmes endroits sur plusieurs photos. Un logiciel
+              assemble toutes les photos pour créer une grande carte aérienne sur laquelle on peut mesurer la surface.
+            </p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="planifier-vol" class="planifier" aria-labelledby="titre-planifier">
+      <h2 id="titre-planifier">Planifier un vol</h2>
+      <p>Trois réglages permettent de préparer le vol et d'obtenir une carte de bonne qualité : la hauteur de vol et les
+        deux types de recouvrement.</p>
+      <div class="cartes-images">
+        <article class="carte-image carte-hauteur">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>La hauteur de vol</h3>
+            <p>Elle détermine la distance entre le drone et le sol. Plus le drone vole haut, plus la surface couverte
+              par chaque photo est grande, mais moins de détails sont visibles.</p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+        <article class="carte-image carte-recouvrement">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>Le recouvrement frontal & latéral</h3>
+            <p>Le recouvrement frontal (80 %) correspond à la partie commune entre deux photos prises successivement. Le
+              recouvrement latéral (70 %) représente la partie commune entre les photos de deux lignes de vol voisines.
+            </p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+        <article class="carte-image carte-camera">
+          <img src="" alt="">
+          <div class="carte-survol">
+            <h3>L'orientation de la caméra</h3>
+            <p>La caméra doit être dirigée vers le sol (à 90°) pour prendre des photos verticales de la parcelle. Cette
+              position permet de limiter les déformations liées à l'inclinaison et facilite la création d'une carte vue
+              du dessus.</p>
+            <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="surface" class="surface" aria-labelledby="titre-surface">
+      <h2 id="titre-surface">Calculer la surface avec les points GPS</h2>
+      <p>Avec les coordonnées des sommets en mètres, la formule du lacet donne la surface du polygone.</p>
+      <div class="surface-mise-en-page">
+        <table class="tableau-sommets">
+          <caption>Coordonnées des sommets de la parcelle, en mètres</caption>
+          <thead>
+            <tr>
+              <th scope="col">Point</th>
+              <th scope="col">x (m)</th>
+              <th scope="col">y (m)</th>
+            </tr>
+          </thead>
+          <tbody id="tableau-sommets">
+            <tr>
+              <th scope="row">P1</th>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th scope="row">P2</th>
+              <td>162</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <th scope="row">P3</th>
+              <td>180</td>
+              <td>100</td>
+            </tr>
+            <tr>
+              <th scope="row">P4</th>
+              <td>90</td>
+              <td>140</td>
+            </tr>
+            <tr>
+              <th scope="row">P5</th>
+              <td>10</td>
+              <td>120</td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="resultat-surface" class="resultat-surface" aria-live="polite">
+          <p class="formule">Surface = | somme de (x × y suivant − x suivant × y) | ÷ 2</p>
+          <dl>
+            <dt>Somme des produits croisés</dt>
+            <dd id="lacet-somme">40 000 m²</dd>
+            <dt>Surface</dt>
+            <dd id="lacet-m2">20 000 m²</dd>
+            <dt>Surface en hectares</dt>
+            <dd id="lacet-ha">2,00 ha</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>
