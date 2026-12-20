@@ -643,3 +643,39 @@ dd {
   margin: 0;
 }
 /* ===== RESPONSIVE ===== */
+/*pour une ecran qui fais minimum 768px*/
+@media (min-width: 48em) {      
+  .cartes-categories,
+  .cartes-images {
+    grid-template-columns: repeat(3, 1fr);   
+  }
+  .surface-mise-en-page {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero,
+  main > section {
+    padding-inline: 3rem;       
+  }
+}
+
+/*pour un ecran de largeur min 1024px*/
+@media (min-width: 64em) {      
+  .en-tete {
+    left: 1.5rem;
+    right: 1.5rem;
+    padding: 0.6rem 2rem;
+  }
+  .nav-bar {
+    flex: 0 1 44rem;            
+  }
+  .nav-bar a {
+    font-size: 0.95rem;
+  }
+  .hero {
+    min-height: 34rem;
+    padding: 8rem 5rem 4rem;
+  }
+  main > section {
+    padding-inline: 5rem;
+  }
+}
