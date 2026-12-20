@@ -181,24 +181,24 @@ avec le selecteur ::after(après)*/
 
 /*mise ne place du Heros(grande image en haut de page) et style des différents 
 éléments et les animation du hero*/
-.hero{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 30rem;
-  padding:9rem 1.25rem 3rem;
-  background-color:#0a1520;
-  background-size:cover;
-  background-position:center;
+  padding: 9rem 1.25rem 3rem;
+  background-color: #0a1520;
+  background-size: cover;
+  background-position: center;
 }
 
 .hero h1 {
   font-size: clamp(2.25rem, 8vw, 4.5rem);
-  margin-bottom:1rem;
-  position:relative;
-  display:inline-block;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
   align-self: flex-start;
-  animation: balayage-titre 1.3s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; 
+  animation: balayage-titre 1.3s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
 }
 
 .hero-grandtitre {
@@ -219,11 +219,16 @@ avec le selecteur ::after(après)*/
 
 /*Les différents hero de chaque page, ici les image on subit des dégrader 
 les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
-.hero-accueil      { background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-accueil.jpg"); }
-.hero-cartographie { background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-cartographie.jpg"); }
+.hero-accueil {
+  background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-accueil.jpg");
+}
+
+.hero-cartographie {
+  background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-cartographie.jpg");
+}
 
 /*animation des texte d'entrer, faire passer une barre comme un reflet qui dévoile le texte*/
- .hero h1::after {            
+.hero h1::after {
   content: "";
   position: absolute;
   top: 0;
@@ -236,40 +241,75 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 /*mise ne place des animations avec @keyframes, la regle pour entrer, balayage-titre, barre-sacn et les différents temps*/
-@keyframes balayage-titre {    
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+@keyframes balayage-titre {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
+
 @keyframes barre-scan {
-  0%   { left: 0; opacity: 1; }
-  90%  { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
 }
+
 /*animation d'entree*/
 
-.hero > :not(h1) {             
+.hero> :not(h1) {
   animation: entree 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.hero > :nth-child(2) { animation-delay: 0.9s; }
-.hero > :nth-child(3) { animation-delay: 1.05s; }
-.hero > :nth-child(4) { animation-delay: 1.2s; }
-@keyframes entree {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
+
+.hero> :nth-child(2) {
+  animation-delay: 0.9s;
 }
+
+.hero> :nth-child(3) {
+  animation-delay: 1.05s;
+}
+
+.hero> :nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* style de la section catégorie avec les trois cards*/
 
 .categories h2,
 .categories p {
-  text-align:center;
+  text-align: center;
 }
 
 .cartes-categories {
-  display: grid;               
-  grid-template-columns: 1fr;  
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
   max-width: 70rem;
-  margin: 2rem auto 0;       
+  margin: 2rem auto 0;
 }
 
 .carte {
@@ -281,13 +321,13 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   padding: 1.75rem 1.5rem;
   text-align: center;
   background-color: #172538;
-  background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);  
+  background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);
   background-repeat: no-repeat;
   background-size: 250% 100%;
-  background-position: 130% 0;  
+  background-position: 130% 0;
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-              box-shadow 0.3s,
-              background-position 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow 0.3s,
+    background-position 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /*les différentes détails au niveau des couleur des cards avec les after et before*/
@@ -296,35 +336,54 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   width: 6rem;
   height: auto;
 }
-.carte h3 { margin: 0; }
-.carte p  { font-size: 0.9rem; margin: 0 0 0.5rem; }
 
-.carte::before,               
+.carte h3 {
+  margin: 0;
+}
+
+.carte p {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.carte::before,
 .carte::after {
   content: "";
   position: absolute;
   width: 2.2rem;
   height: 2.2rem;
-  border: 3px solid #3fe3f2;       
+  border: 3px solid #3fe3f2;
   transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-              height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /*les encoche présente sur chaque cards*/
-.carte::before { top: -3px;    left: -3px;  border-right: 0; border-bottom: 0;}
-.carte::after  { bottom: -3px; right: -3px; border-left: 0;  border-top: 0px; }
+.carte::before {
+  top: -3px;
+  left: -3px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.carte::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: 0;
+  border-top: 0px;
+}
 
 /*style des liens des cards (couleur des titre et les soulignement continue)*/
 .lien-carte {
-  margin-top: auto;             
+  margin-top: auto;
   font-weight: bold;
   color: #3fe3f2;
   text-decoration: none;
 }
- /*soulignement progressive des texte des liens avce le ::after sur le lien des cards
+
+/*soulignement progressive des texte des liens avce le ::after sur le lien des cards
  (le défnir d'abord et appliquer le hover)*/
 
-.lien-carte::after {             
+.lien-carte::after {
   content: "";
   display: block;
   width: 2rem;
@@ -333,34 +392,179 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   background: #3fe3f2;
   transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
 .carte:hover {
   transform: translateY(-6px);
-  box-shadow:  0 14px 40px -10px #3fe3f2;  
+  box-shadow: 0 14px 40px -10px #3fe3f2;
 }
+
 /*mise en place des effets sur les after et before des encoches et faire bouger le trait sous le texte(liens)*/
 .carte:hover::before,
 .carte:hover::after {
   width: 3.5rem;
   height: 3.5rem;
 }
+
 .carte:hover .lien-carte::after {
   width: 100%;
 }
+
 /*changement de la couleur des deux autres cards*/
 /* carte fosse : orange */
 .carte-fosse::before,
-.carte-fosse::after { border-color: #ff9b3d; }
-.carte-fosse .lien-carte { color: #ff9b3d; }
-.carte-fosse .lien-carte::after { background: #ff9b3d; }
-.carte-fosse:hover { box-shadow: 0 14px 40px -10px #ff9b3d; }
+.carte-fosse::after {
+  border-color: #ff9b3d;
+}
+
+.carte-fosse .lien-carte {
+  color: #ff9b3d;
+}
+
+.carte-fosse .lien-carte::after {
+  background: #ff9b3d;
+}
+
+.carte-fosse:hover {
+  box-shadow: 0 14px 40px -10px #ff9b3d;
+}
 
 /* carte analyse : vert menthe */
 .carte-analyse::before,
-.carte-analyse::after { border-color: #7df5b6; }
-.carte-analyse .lien-carte { color: #7df5b6; }
-.carte-analyse .lien-carte::after { background: #7df5b6; }
-.carte-analyse:hover { box-shadow: 0 14px 40px -10px #7df5b6; }
+.carte-analyse::after {
+  border-color: #7df5b6;
+}
 
+.carte-analyse .lien-carte {
+  color: #7df5b6;
+}
+
+.carte-analyse .lien-carte::after {
+  background: #7df5b6;
+}
+
+.carte-analyse:hover {
+  box-shadow: 0 14px 40px -10px #7df5b6;
+}
+
+/*style de la dernière section public*/
+.public {
+  padding-block: 4rem;
+  background-color: #0a1520;
+  background-image: linear-gradient(90deg, rgba(5, 13, 22, 0.85), rgba(5, 13, 22, 0.3)), url("../images/fond-publique.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.public h2,
+.public p {
+  max-width: 38rem;
+}
+
+.public .bouton {
+  color: #111;
+  background: #dcdcdc;
+}
+
+.public .bouton:hover {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.35);
+}
+
+/*style de la page cartographie*/
+/*appliquer un fond vert sur les élement section-carte et etapes*/
+.hero-cartographie ~ .section-carte,  
+.hero-cartographie ~ .etapes {
+  background: #5a7a62;
+}
+.carte-parcelle {
+  max-width: 60rem;
+  margin: 1.5rem auto 0;
+}
+.carte-parcelle img {
+  display: block;
+  width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+}
+
+.carte-parcelle figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.etapes h2,
+.planifier h2 {
+  margin-bottom: 1.5rem;
+}
+
+/*image au repos et afficher les texte au survol et disposition des image dans la section*/
+.cartes-images {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+.carte-image {
+  position: relative;
+  min-height: 24rem;
+  overflow: hidden;             
+  background: #000;
+  border-radius: 8px;
+}
+.carte-image img {
+  position: absolute;
+  inset: 0;                  
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*les cartes qui appraissent au survol*/
+.carte-survol {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  overflow-y: auto;             
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: #1db954;
+  opacity: 0;                    
+  transform: scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.carte-survol h3,
+.carte-survol p {
+  margin: 0;
+}
+.carte-image:hover .carte-survol {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.carte-image:hover img {
+  transform: scale(1.08);       
+}
+.planifier {
+  background-color: #0a1520;
+  background-image: linear-gradient(rgba(5, 13, 22, 0.6), rgba(5, 13, 22, 0.8)), url("../images/fond-planifier.png");
+  background-size: cover;
+  background-position: center;
+}
+.planifier > p {
+  max-width: 40rem;
+}
 
 /* ===== FORMULAIRES ===== */
 
