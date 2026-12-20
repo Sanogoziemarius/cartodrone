@@ -566,6 +566,60 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   max-width: 40rem;
 }
 
+/*calcule de surface avec la formule du lacet*/
+
+.surface {
+  background: #0a2a55;
+}
+
+.surface-mise-en-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.tableau-sommets {
+  width: 100%;   
+  background: rgba(0, 0, 0, 0.25);
+}
+.tableau-sommets caption {
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.tableau-sommets th,
+.tableau-sommets td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+/*les calcule des différents surface et mise en évidence de la formule*/
+.resultat-surface {
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.formule {
+  padding: 0.75rem 1rem;
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #3fe3f2;
+}
+
+dl {                             
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+dd {
+  margin: 0;
+  font-weight: bold;
+  text-align: right;
+}
 /* ===== FORMULAIRES ===== */
 
 
