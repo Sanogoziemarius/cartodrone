@@ -21,10 +21,120 @@
 
 
 /* ===== BASE ===== */
+/* mise en place de règle de position, de taille de texte et image des éléments sur toute la page*/
+body {
+  margin: 0;
+  font-family: téhoma, verdana, "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: white;
+  background-color: #0a1520;
+}
 
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main > section {
+  padding: 3rem 1.25rem;
+}
 
 /* ===== EN-TÊTE ET MENU ===== */
+/*mise en place des éléments de la navbar et et du menu*/
 
+.en-tete {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  color: #111;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/*style du logo, de la navbar et des éléments qui compose la nav-bar et le soulignement des liens*/
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-bar {
+  flex: 1 1 100%;
+}
+
+.nav-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-bar a {
+  position: relative;
+  display: block;
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/*tracer la ligne verte qui souligne la page ou on se trouve
+avec le selecteur ::after(après)*/
+.nav-bar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #1db954;
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nav-bar a:hover::after,
+.nav-bar a[aria-current="page"]::after {
+  width: 100%
+}
 
 /* ===== CONTENU ===== */
 

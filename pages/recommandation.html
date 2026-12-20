@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
-  <title>Recommandation — CartoDrone</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description"
+    content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et les apports à prévoir.">
+  <title>Recommandation | CartoDrone</title>
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <nav class="nav-bar" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyse</a></li>
         <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -26,20 +27,36 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Outil de recommandation de cultures</h1>
+  <main id="contenu">
+    <section class="hero hero-recommandation">
+      <h1>Outil de recommandation de cultures</h1>
+      <p class="hero-texte">Choisissez une culture. L'outil compare ses besoins au sol de la parcelle, dit si elle peut
+        réussir.</p>
+    </section>
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+    <section class="outil" aria-labelledby="titre-outil">
+      <h2 id="titre-outil" class="visuellement-cache">Choix de la culture</h2>
+      <div id="formulaire-reco" class="formulaire-reco">
+        <label for="culture">Culture</label>
+        <select id="culture" name="culture">
+          <option value="">Choisir une culture</option>
+          <option value="mais">Maïs</option>
+          <option value="manioc">Manioc</option>
+          <option value="igname">Igname</option>
+          <option value="arachide">Arachide</option>
+          <option value="riz">Riz pluvial</option>
+          <option value="tomate">Tomate</option>
+        </select>
+        <p id="erreur-reco" class="erreur" role="alert"></p>
+      </div>
+
+      <div id="resultat-reco" class="resultat-reco" aria-live="polite"></div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · SANOGO ZIE MARIUS</p>
   </footer>
 </body>
+
 </html>
