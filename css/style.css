@@ -625,5 +625,21 @@ dd {
 
 /* ===== PIED DE PAGE ===== */
 
-
+.pied-de-page {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-weight: bold;
+  background: #16263b;
+}
+.pied-de-page::before {       
+  content: "";
+  display: block;
+  width: min(70rem);
+  height: 2px;
+  margin: 0 auto 1.5rem;
+  background: #0f7a7a;
+}
+.pied-de-page p {
+  margin: 0;
+}
 /* ===== RESPONSIVE ===== */
