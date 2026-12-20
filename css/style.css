@@ -179,6 +179,85 @@ avec le selecteur ::after(après)*/
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
+/*mise ne place du Heros(grande image en haut de page) et style des différents 
+éléments et les animation du hero*/
+.hero{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height: 30rem;
+  padding:9rem 1.25rem 3rem;
+  background-color:#0a1520;
+  background-size:cover;
+  background-position:center;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 8vw, 4.5rem);
+  margin-bottom:1rem;
+  position:relative;
+  display:inline-block;
+  align-self: flex-start;
+  animation: balayage-titre 1.3s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; 
+}
+
+.hero-grandtitre {
+  max-width: 28rem;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.hero-texte {
+  max-width: 38rem;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/*Les différents hero de chaque page, ici les image on subit des dégrader 
+les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
+.hero-accueil      { background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-accueil.jpg"); }
+.hero-cartographie { background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-cartographie.jpg"); }
+
+/*animation des texte d'entrer, faire passer une barre comme un reflet qui dévoile le texte*/
+ .hero h1::after {            
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #3fe3f2;
+  box-shadow: 0 0 18px 2px #3fe3f2;
+  animation: barre-scan 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+/*mise ne place des animations avec @keyframes, la regle pour entrer, balayage-titre, barre-sacn et les différents temps*/
+@keyframes balayage-titre {    
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes barre-scan {
+  0%   { left: 0; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+/*animation d'entree*/
+
+.hero > :not(h1) {             
+  animation: entree 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero > :nth-child(2) { animation-delay: 0.9s; }
+.hero > :nth-child(3) { animation-delay: 1.05s; }
+.hero > :nth-child(4) { animation-delay: 1.2s; }
+@keyframes entree {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* ===== CONTENU ===== */
 
 
