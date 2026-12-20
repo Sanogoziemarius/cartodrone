@@ -257,8 +257,109 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
 }
+/* style de la section catégorie avec les trois cards*/
 
-/* ===== CONTENU ===== */
+.categories h2,
+.categories p {
+  text-align:center;
+}
+
+.cartes-categories {
+  display: grid;               
+  grid-template-columns: 1fr;  
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: 2rem auto 0;       
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  background-color: #172538;
+  background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);  
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;  
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.3s,
+              background-position 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*les différentes détails au niveau des couleur des cards avec les after et before*/
+
+.carte img {
+  width: 6rem;
+  height: auto;
+}
+.carte h3 { margin: 0; }
+.carte p  { font-size: 0.9rem; margin: 0 0 0.5rem; }
+
+.carte::before,               
+.carte::after {
+  content: "";
+  position: absolute;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 3px solid #3fe3f2;       
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*les encoche présente sur chaque cards*/
+.carte::before { top: -3px;    left: -3px;  border-right: 0; border-bottom: 0;}
+.carte::after  { bottom: -3px; right: -3px; border-left: 0;  border-top: 0px; }
+
+/*style des liens des cards (couleur des titre et les soulignement continue)*/
+.lien-carte {
+  margin-top: auto;             
+  font-weight: bold;
+  color: #3fe3f2;
+  text-decoration: none;
+}
+ /*soulignement progressive des texte des liens avce le ::after sur le lien des cards
+ (le défnir d'abord et appliquer le hover)*/
+
+.lien-carte::after {             
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-top: 0.4rem;
+  background: #3fe3f2;
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.carte:hover {
+  transform: translateY(-6px);
+  box-shadow:  0 14px 40px -10px #3fe3f2;  
+}
+/*mise en place des effets sur les after et before des encoches et faire bouger le trait sous le texte(liens)*/
+.carte:hover::before,
+.carte:hover::after {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.carte:hover .lien-carte::after {
+  width: 100%;
+}
+/*changement de la couleur des deux autres cards*/
+/* carte fosse : orange */
+.carte-fosse::before,
+.carte-fosse::after { border-color: #ff9b3d; }
+.carte-fosse .lien-carte { color: #ff9b3d; }
+.carte-fosse .lien-carte::after { background: #ff9b3d; }
+.carte-fosse:hover { box-shadow: 0 14px 40px -10px #ff9b3d; }
+
+/* carte analyse : vert menthe */
+.carte-analyse::before,
+.carte-analyse::after { border-color: #7df5b6; }
+.carte-analyse .lien-carte { color: #7df5b6; }
+.carte-analyse .lien-carte::after { background: #7df5b6; }
+.carte-analyse:hover { box-shadow: 0 14px 40px -10px #7df5b6; }
 
 
 /* ===== FORMULAIRES ===== */
