@@ -633,7 +633,52 @@ dd {
 }
 
 /* ===== FORMULAIRES ===== */
+.contact {
+  margin-top: 120px;
+}
 
+.formulaire-contact {
+  background-color: #213140;
+  padding: 40px;
+}
+
+.champ {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  background-color: #172538;
+  color: white;
+  border: 2px solid #b8bfc9;
+}
+
+.erreur {
+  color: #ff8a8a;
+}
+
+.bouton {
+  background-color: #1db954;
+  color: white;
+  font-weight: bold;
+  padding: 15px 25px;
+  border: none;
+}
+
+.confirmation {
+  background-color: #213140;
+  padding: 15px 25px;
+  margin-top: 20px;
+}
 
 /* ===== PIED DE PAGE ===== */
 
