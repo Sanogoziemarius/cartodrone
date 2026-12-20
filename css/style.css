@@ -59,7 +59,7 @@ img {
   height: auto;
 }
 
-main > section {
+main>section {
   padding: 3rem 1.25rem;
 }
 
@@ -134,6 +134,49 @@ avec le selecteur ::after(après)*/
 .nav-bar a:hover::after,
 .nav-bar a[aria-current="page"]::after {
   width: 100%
+}
+
+/*style des différents bouton du site(bouton, bouton-savoir-plus) changer la couleur au survol et ajouter un shadow */
+
+.bouton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font: inherit;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  background: #1db954;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s,
+    background 0.3s;
+}
+
+.bouton:hover {
+  background: #17a04a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(29, 185, 84, 0.55);
+}
+
+.bouton-savoir-plus {
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #111;
+  background: #dcdcdc;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s;
+}
+
+.bouton-savoir-plus:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 /* ===== CONTENU ===== */
