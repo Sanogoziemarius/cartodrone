@@ -472,14 +472,16 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 
 /*style de la page cartographie*/
 /*appliquer un fond vert sur les élement section-carte et etapes*/
-.hero-cartographie ~ .section-carte,  
-.hero-cartographie ~ .etapes {
+.hero-cartographie~.section-carte,
+.hero-cartographie~.etapes {
   background: #5a7a62;
 }
+
 .carte-parcelle {
   max-width: 60rem;
   margin: 1.5rem auto 0;
 }
+
 .carte-parcelle img {
   display: block;
   width: 100%;
@@ -492,6 +494,7 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   font-size: 0.9rem;
   text-align: center;
 }
+
 .etapes h2,
 .planifier h2 {
   margin-bottom: 1.5rem;
@@ -505,19 +508,21 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   max-width: 70rem;
   margin: 0 auto;
 }
+
 .carte-image {
   position: relative;
   min-height: 24rem;
-  overflow: hidden;             
+  overflow: hidden;
   background: #000;
   border-radius: 8px;
 }
+
 .carte-image img {
   position: absolute;
-  inset: 0;                  
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;            
+  object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -531,22 +536,23 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   justify-content: center;
   gap: 0.75rem;
   padding: 1.25rem;
-  overflow-y: auto;             
+  overflow-y: auto;
   text-align: center;
   font-size: 0.9rem;
   line-height: 1.45;
   background: #1db954;
-  opacity: 0;                    
+  opacity: 0;
   transform: scale(0.96);
   pointer-events: none;
   transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-              transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .carte-survol h3,
 .carte-survol p {
   margin: 0;
 }
+
 .carte-image:hover .carte-survol {
   opacity: 1;
   transform: none;
@@ -554,15 +560,17 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 .carte-image:hover img {
-  transform: scale(1.08);       
+  transform: scale(1.08);
 }
+
 .planifier {
   background-color: #0a1520;
   background-image: linear-gradient(rgba(5, 13, 22, 0.6), rgba(5, 13, 22, 0.8)), url("../images/fond-planifier.png");
   background-size: cover;
   background-position: center;
 }
-.planifier > p {
+
+.planifier>p {
   max-width: 40rem;
 }
 
@@ -580,9 +588,10 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 .tableau-sommets {
-  width: 100%;   
+  width: 100%;
   background: rgba(0, 0, 0, 0.25);
 }
+
 .tableau-sommets caption {
   padding: 0.5rem;
   font-size: 0.85rem;
@@ -595,6 +604,7 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
+
 /*les calcule des différents surface et mise en évidence de la formule*/
 .resultat-surface {
   padding: 1.25rem;
@@ -610,16 +620,18 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   border-left: 3px solid #3fe3f2;
 }
 
-dl {                             
+dl {
   grid-template-columns: 1fr auto;
   gap: 0.5rem 1rem;
   margin: 0;
 }
+
 dd {
   margin: 0;
   font-weight: bold;
   text-align: right;
 }
+
 /* ===== FORMULAIRES ===== */
 
 
@@ -631,7 +643,8 @@ dd {
   font-weight: bold;
   background: #16263b;
 }
-.pied-de-page::before {       
+
+.pied-de-page::before {
   content: "";
   display: block;
   width: min(70rem);
@@ -639,43 +652,52 @@ dd {
   margin: 0 auto 1.5rem;
   background: #0f7a7a;
 }
+
 .pied-de-page p {
   margin: 0;
 }
+
 /* ===== RESPONSIVE ===== */
 /*pour une ecran qui fais minimum 768px*/
-@media (min-width: 48em) {      
+@media (min-width: 48em) {
+
   .cartes-categories,
   .cartes-images {
-    grid-template-columns: repeat(3, 1fr);   
+    grid-template-columns: repeat(3, 1fr);
   }
+
   .surface-mise-en-page {
     grid-template-columns: 1fr 1fr;
   }
+
   .hero,
-  main > section {
-    padding-inline: 3rem;       
+  main>section {
+    padding-inline: 3rem;
   }
 }
 
 /*pour un ecran de largeur min 1024px*/
-@media (min-width: 64em) {      
+@media (min-width: 64em) {
   .en-tete {
     left: 1.5rem;
     right: 1.5rem;
     padding: 0.6rem 2rem;
   }
+
   .nav-bar {
-    flex: 0 1 44rem;            
+    flex: 0 1 44rem;
   }
+
   .nav-bar a {
     font-size: 0.95rem;
   }
+
   .hero {
     min-height: 34rem;
     padding: 8rem 5rem 4rem;
   }
-  main > section {
+
+  main>section {
     padding-inline: 5rem;
   }
 }
