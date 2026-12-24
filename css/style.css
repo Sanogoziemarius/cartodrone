@@ -337,8 +337,8 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 .carte p {
-  font-size: 0.9rem;
-  margin: 0 0 0.5rem;
+ text-align: justify;
+hyphens: auto;
 }
 
 .carte::before,
