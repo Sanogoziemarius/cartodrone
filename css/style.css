@@ -697,6 +697,52 @@ textarea {
   margin: 0;
 }
 
+
+/* ===== MENU BURGER ===== */
+/*Mise ne place du menu burger pour les petit ecran*/
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.burger span {
+  width: 26px;
+  height: 3px;
+  background: #111;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-bar {
+  display: none;
+}
+
+.nav-bar.ouvert {
+  display: block;
+}
+
+.nav-bar ul {
+  flex-direction: column;
+}
+
+/* les 3 traits deviennent une croix */
+.burger.actif span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger.actif span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.actif span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+
 /* ===== RESPONSIVE ===== */
 /*pour une ecran qui fais minimum 768px*/
 @media (min-width: 48em) {
@@ -713,6 +759,17 @@ textarea {
   .hero,
   main>section {
     padding-inline: 3rem;
+  }
+    .burger {
+    display: none;
+  }
+
+  .nav-bar {
+    display: block;
+  }
+
+  .nav-bar ul {
+    flex-direction: row;
   }
 }
 
