@@ -771,7 +771,7 @@ textarea {
   .nav-bar ul {
     flex-direction: row;
   }
-  
+
 }
 
 /*pour un ecran de largeur min 1024px*/
@@ -798,6 +798,7 @@ textarea {
   main>section {
     padding-inline: 5rem;
   }
+  
 }
 /*média query pour faire disparitre la navbar sur téléphone*/
 @media (max-width: 47.99em) {
@@ -818,5 +819,12 @@ textarea {
     background: #16263b;
     padding: 0.5rem 1rem;
     border-radius: 8px;
+  }
+   .en-tete .logo {
+    display: none;
+  }
+
+  .en-tete {
+    justify-content: flex-end;
   }
 }
