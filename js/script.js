@@ -18,9 +18,16 @@
 // les constantes analyseSol et besoinsCultures y sont donc utilisables.
 // =========================================================
 
-// ===== MENU =====
+// ===== MENU burger=====
 
+const boutonBurger = document.querySelector(".burger");
+const menuBurger = document.querySelector(".nav-bar");
 
+boutonBurger.addEventListener("click", function () {
+  const estOuvert = menuBurger.classList.toggle("ouvert");
+  boutonBurger.classList.toggle("actif");
+  boutonBurger.setAttribute("aria-expanded", estOuvert);
+});
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 
