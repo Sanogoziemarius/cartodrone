@@ -299,11 +299,6 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 
 /* style de la section catégorie avec les trois cards*/
 
-.categories h2,
-.categories p {
-  text-align: center;
-}
-
 .cartes-categories {
   display: grid;
   grid-template-columns: 1fr;
