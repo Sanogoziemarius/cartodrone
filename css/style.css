@@ -24,7 +24,7 @@
 /* mise en place de règle de position, de taille de texte et image des éléments sur toute la page*/
 body {
   margin: 0;
-  font-family: téhoma, verdana, "Segoe UI", system-ui, sans-serif;
+  font-family: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   color: white;
@@ -48,7 +48,6 @@ h3 {
 
 p {
   margin: 0 0 1rem;
-
 }
 
 a {
@@ -63,18 +62,18 @@ img {
 main>section {
   padding: 3rem 1.25rem;
 }
-.carto-text{
-  color:black;
+
+.carto-text {
+  color: black;
 }
 
 /* ===== EN-TÊTE ET MENU ===== */
 /*mise en place des éléments de la navbar et et du menu*/
-
 .en-tete {
   position: fixed;
   top: 0.75rem;
-  left: 0.75rem;
-  right: 0.75rem;
+  left: 1.25rem;
+  right: 1.25rem;
   z-index: 50;
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +91,6 @@ main>section {
 }
 
 /*style du logo, de la navbar et des éléments qui compose la nav-bar et le soulignement des liens*/
-
 .logo {
   font-size: 1.35rem;
   font-weight: bold;
@@ -100,11 +98,17 @@ main>section {
 }
 
 .nav-bar {
+  display: none;
   flex: 1 1 100%;
+}
+
+.nav-bar.ouvert {
+  display: block;
 }
 
 .nav-bar ul {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem 1rem;
@@ -137,19 +141,18 @@ avec le selecteur ::after(après)*/
 
 .nav-bar a:hover::after,
 .nav-bar a[aria-current="page"]::after {
-  width: 100%
+  width: 100%;
 }
 
 /*style des différents bouton du site(bouton, bouton-savoir-plus) changer la couleur au survol et ajouter un shadow */
-
 .bouton {
   display: inline-block;
-  padding: 0.8rem 1.6rem;
+  padding: 15px 25px;
   font: inherit;
   font-weight: bold;
-  color: rgb(22, 17, 17);
+  color: white;
   text-decoration: none;
-  background: #ededed;
+  background: #1db954;
   border: 0;
   border-radius: 4px;
   cursor: pointer;
@@ -158,18 +161,18 @@ avec le selecteur ::after(après)*/
     background 0.3s;
 }
 
- #btn-carto{
-  background-color: #3FE3F2;
-  color: rgb(19, 13, 13);
-  font-weight: bold;
-  padding: 15px 25px;
-  border: none;
- }
-
 .bouton:hover {
   background: #17a04a;
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(29, 185, 84, 0.55);
+}
+
+#btn-carto {
+  padding: 15px 25px;
+  font-weight: bold;
+  color: rgb(19, 13, 13);
+  background-color: #3fe3f2;
+  border: none;
 }
 
 .bouton-savoir-plus {
@@ -205,11 +208,11 @@ avec le selecteur ::after(après)*/
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 8vw, 4.5rem);
-  margin-bottom: 1rem;
   position: relative;
   display: inline-block;
   align-self: flex-start;
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 8vw, 4.5rem);
   animation: balayage-titre 1.3s 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
 }
 
@@ -280,7 +283,6 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 /*animation d'entree*/
-
 .hero> :not(h1) {
   animation: entree 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -310,13 +312,11 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 /* style de la section catégorie avec les trois cards*/
-
 .cartes-categories {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 70rem;
-  margin: 2rem auto 0;
+  margin: 2rem 0 0;
 }
 
 .carte {
@@ -338,7 +338,6 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 /*les différentes détails au niveau des couleur des cards avec les after et before*/
-
 .carte img {
   width: 6rem;
   height: auto;
@@ -349,8 +348,8 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 .carte p {
- text-align: justify;
-hyphens: auto;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .carte::before,
@@ -376,7 +375,7 @@ hyphens: auto;
   bottom: -3px;
   right: -3px;
   border-left: 0;
-  border-top: 0px;
+  border-top: 0;
 }
 
 /*style des liens des cards (couleur des titre et les soulignement continue)*/
@@ -389,7 +388,6 @@ hyphens: auto;
 
 /*soulignement progressive des texte des liens avce le ::after sur le lien des cards
  (le défnir d'abord et appliquer le hover)*/
-
 .lien-carte::after {
   content: "";
   display: block;
@@ -512,9 +510,7 @@ hyphens: auto;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 70rem;
-  margin: 0 auto;
-
+  margin: 0;
 }
 
 .carte-image {
@@ -548,7 +544,7 @@ hyphens: auto;
   text-align: center;
   font-size: 0.9rem;
   line-height: 1.45;
-  background: #3FE3F2;
+  background: #3fe3f2;
   opacity: 0;
   transform: scale(0.96);
   pointer-events: none;
@@ -585,7 +581,6 @@ hyphens: auto;
 }
 
 /*calcule de surface avec la formule du lacet*/
-
 .surface {
   background: #0a2a55;
 }
@@ -631,6 +626,7 @@ hyphens: auto;
 }
 
 dl {
+  display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.5rem 1rem;
   margin: 0;
@@ -667,21 +663,13 @@ select,
 textarea {
   width: 100%;
   padding: 10px;
-  background-color: #172538;
   color: white;
+  background-color: #172538;
   border: 2px solid #b8bfc9;
 }
 
 .erreur {
   color: #ff8a8a;
-}
-
-.bouton {
-  background-color: #1db954;
-  color: white;
-  font-weight: bold;
-  padding: 15px 25px;
-  border: none;
 }
 
 .confirmation {
@@ -691,9 +679,8 @@ textarea {
 }
 
 /* ===== PIED DE PAGE ===== */
-
 .pied-de-page {
-  padding: 2rem 1rem;
+  padding: 2rem 1.25rem;
   text-align: center;
   font-weight: bold;
   background: #16263b;
@@ -702,16 +689,14 @@ textarea {
 .pied-de-page::before {
   content: "";
   display: block;
-  width: min(70rem);
   height: 2px;
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
   background: #0f7a7a;
 }
 
 .pied-de-page p {
   margin: 0;
 }
-
 
 /* ===== MENU BURGER ===== */
 /*Mise ne place du menu burger pour les petit ecran*/
@@ -720,28 +705,17 @@ textarea {
   flex-direction: column;
   gap: 5px;
   padding: 10px;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.55);
   border: 0;
+  border-radius: 8px;
   cursor: pointer;
 }
 
 .burger span {
   width: 26px;
   height: 3px;
-  background: #111;
+  background: white;
   transition: transform 0.3s, opacity 0.3s;
-}
-
-.nav-bar {
-  display: none;
-}
-
-.nav-bar.ouvert {
-  display: block;
-}
-
-.nav-bar ul {
-  flex-direction: column;
 }
 
 /* les 3 traits deviennent une croix */
@@ -756,28 +730,212 @@ textarea {
 .burger.actif span:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
 }
+
 /* ===== ALIGNEMENT DES ELEMENTS DE LA PAGE ===== */
-.en-tete {
-  left: 1.25rem;
-  right: 1.25rem;
+/*======== style de la page fosse=====*/
+.hero-fosse {
+  background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.6)), url("../images/hero-fosse.jpg");
 }
 
-main > section,
-.hero {
-  padding-inline: 1.25rem;
+.bouton.bouton-orange {
+  color: #111;
+  background: #ffa812;
 }
 
-.cartes-categories,
-.cartes-images {
-  max-width: none;
+.profil,
+.film {
+  color: #111;
+  background: #ffcf80;
 }
 
-.pied-de-page {
-  padding-inline: 1.25rem;
+/* profil : une colonne sur téléphone */
+.profil-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
-.pied-de-page::before {
-  width: auto;
+.couches {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem 2rem 5rem;
+  border: 1px solid #111;
+}
+
+.couche {
+  position: relative;
+  min-height: 5.5rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: left;
+  color: white;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.couche::before {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  margin-right: 0.75rem;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #111;
+}
+
+.couche-a {
+  background: #5a2d05;
+}
+
+.couche-b {
+  background: #7d430b;
+}
+
+.couche-bc {
+  background: #a85c12;
+}
+
+.couche-c {
+  color: #111;
+  background: #e3c79a;
+}
+
+.couche-a::before {
+  content: "0 cm";
+}
+
+.couche-b::before {
+  content: "20 cm";
+}
+
+.couche-bc::before {
+  content: "55 cm";
+}
+
+.couche-c::before {
+  content: "90 cm";
+}
+
+.couche.couche-c.choisi {
+  border-color: #111;
+}
+
+.couche.choisi {
+  border-color: white;
+}
+
+/* couche sélectionnée */
+
+.fiche {
+  padding: 2rem;
+  font-size: 1.05rem;
+  border: 1px solid #111;
+}
+
+.fiche dl {
+  gap: 0.4rem 1rem;
+}
+
+/* les cinq gestes : le fond change grâce au JavaScript */
+.gestes {
+  background-color: #172538;
+  background-image: linear-gradient(rgba(5, 13, 22, 0.55), rgba(5, 13, 22, 0.55)), url("../images/geste-1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.gestes-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* même marge partout et texte aligné à gauche */
+.profil p,
+.gestes p {
+  text-align: left;
+}
+
+/* images empilées : la marge négative les fait se chevaucher */
+/* --- images empilées --- */
+.pile {
+  position: relative;
+  height: 16rem;
+}
+
+.vignette {
+  position: absolute;
+  top: 0;
+  width: 54%;
+  height: 88%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #172538;
+  border: 3px solid white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.vignette:nth-child(1) {
+  left: 0;
+  border-color: white;
+}
+
+.vignette:nth-child(2) {
+  left: 11.5%;
+  border-color: #d62828;
+}
+
+.vignette:nth-child(3) {
+  left: 23%;
+  border-color: #d62828;
+}
+
+.vignette:nth-child(4) {
+  left: 34.5%;
+  border-color: #2a9d4a;
+}
+
+.vignette:nth-child(5) {
+  left: 46%;
+  border-color: #ffa812;
+}
+
+.vignette:nth-child(even) {
+  top: 12%;
+}
+
+.vignette.choisi {
+  border-width: 6px;
+}
+
+.vignette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vignette span {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  padding: 0 0.6rem;
+  font-weight: bold;
+  color: #111;
+  background: white;
+  border-radius: 6px;
+}
+
+/* vidéo */
+.film video {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -797,7 +955,8 @@ main > section,
   main>section {
     padding-inline: 3rem;
   }
-    .burger {
+
+  .burger {
     display: none;
   }
 
@@ -809,6 +968,28 @@ main > section,
     flex-direction: row;
   }
 
+  .profil-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .gestes-grille {
+    grid-template-columns: 2fr 3fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .gestes-grille>div:first-child {
+    padding-top: 2rem;
+  }
+
+  .pile {
+    height: 28rem;
+  }
+
+  .film video {
+    width: 60%;
+  }
 }
 
 /*pour un ecran de largeur min 1024px*/
@@ -835,11 +1016,12 @@ main > section,
   main>section {
     padding-inline: 5rem;
   }
-  
 }
+
 /*média query pour faire disparitre la navbar sur téléphone*/
 @media (max-width: 47.99em) {
   .en-tete {
+    justify-content: flex-end;
     color: white;
     background: transparent;
     border: 0;
@@ -848,20 +1030,13 @@ main > section,
     -webkit-backdrop-filter: none;
   }
 
-  .burger span {
-    background: white;
-  }
-
-  .nav-bar {
-    background: #16263b;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-  }
-   .en-tete .logo {
+  .en-tete .logo {
     display: none;
   }
 
-  .en-tete {
-    justify-content: flex-end;
+  .nav-bar {
+    padding: 0.5rem 1rem;
+    background: #16263b;
+    border-radius: 8px;
   }
 }
