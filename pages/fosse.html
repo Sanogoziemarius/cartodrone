@@ -4,9 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Comment creuser et lire une fosse pédologique : les horizons du sol et les gestes à suivre.">
-  <title>Fosse pédologique | CartoDrone</title>
+  <title>Fosse | CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
@@ -15,9 +13,7 @@
   <header class="en-tete">
     <a class="logo" href="../index.html">CartoDrone</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
     <nav class="nav-bar" aria-label="Menu principal">
       <ul>
@@ -36,99 +32,87 @@
     <section class="hero hero-fosse">
       <h1>Lire le sol dans une fosse</h1>
       <p class="hero-texte">Une fosse pédologique est un trou d'environ un mètre de profondeur. Sa paroi montre les
-        couches du sol, appelées horizons, de la surface jusqu'à la roche. Chaque couche possède ses propres
-        caractéristiques : couleur, texture, épaisseur et présence de racines. Leur observation permet de comprendre la
-        composition du sol, son évolution et sa capacité à favoriser le développement des plantes.</p>
+        couches du sol, appelées horizons.</p>
       <div class="hero-boutons">
-        <a class="bouton" href="#profil-sol">Explorer la fosse</a>
+        <a class="bouton bouton-orange" href="#profil">Explorer la fosse</a>
       </div>
     </section>
 
-    <section id="profil-sol" class="profil-sol" aria-labelledby="titre-profil">
-      <h2 id="titre-profil">Le profil du sol</h2>
-      <p>Choisissez un horizon pour découvrir ses caractéristiques. Chaque couche possède une composition et des
-        propriétés qui varient selon sa profondeur.</p>
-
-      <div class="profil-mise-en-page">
-        <div class="profil">
-          <ul class="profil-echelle" aria-hidden="true">
-            <li>0 cm</li>
-            <li>40 cm</li>
-            <li>80 cm</li>
-            <li>120 cm</li>
-          </ul>
-          <div id="profil-colonne" class="profil-colonne" role="group"
-            aria-label="Horizons du sol, de la surface vers la profondeur">
-            <button class="horizon horizon-a" type="button" aria-pressed="true" data-horizon="A"><strong>A</strong> 0 à
-              20 cm</button>
-            <button class="horizon horizon-b" type="button" aria-pressed="false" data-horizon="B"><strong>B</strong> 20
-              à 55 cm</button>
-            <button class="horizon horizon-bc" type="button" aria-pressed="false" data-horizon="BC"><strong>BC</strong>
-              55 à 90 cm</button>
-            <button class="horizon horizon-c" type="button" aria-pressed="false" data-horizon="C"><strong>C</strong> 90
-              à 120 cm</button>
-          </div>
+    <section class="profil" id="profil">
+      <h2>Le profil du sol</h2>
+      <p>Choisissez un horizon pour découvrir ses caractéristiques.</p>
+      <div class="profil-grille">
+        <div class="couches">
+          <button type="button" class="couche couche-a choisi" onclick="afficherCouche(0, this)">
+            <strong>A</strong> 0 à 20 cm
+          </button>
+          <button type="button" class="couche couche-b" onclick="afficherCouche(1, this)">
+            <strong>B</strong> 20 à 55 cm
+          </button>
+          <button type="button" class="couche couche-bc" onclick="afficherCouche(2, this)">
+            <strong>BC</strong> 55 à 90 cm
+          </button>
+          <button type="button" class="couche couche-c" onclick="afficherCouche(3, this)">
+            <strong>C</strong> 90 à 120 cm
+          </button>
         </div>
 
-        <div id="horizon-details" class="horizon-details" aria-live="polite">
-          <h3>Horizon A : Horizon de surface</h3>
-          <p>Riche en matière organique et très actif : vers de terre, petits insectes. C'est la couche qui nourrit les
-            jeunes plantes.</p>
+        <div class="fiche" aria-live="polite">
+          <h3 id="titre-couche">Horizon A : horizon de surface</h3>
+          <p id="texte-couche">Riche en matière organique et très actif : vers de terre, petits insectes. C'est la
+            couche qui nourrit les jeunes plantes.</p>
           <dl>
             <dt>Profondeur</dt>
-            <dd>0 à 20 cm</dd>
+            <dd id="profondeur">0 à 20 cm</dd>
             <dt>Épaisseur</dt>
-            <dd>20 cm</dd>
+            <dd id="epaisseur">20 cm</dd>
             <dt>Couleur</dt>
-            <dd>Brun foncé (10YR 3/3)</dd>
+            <dd id="couleur">Brun foncé (10YR 3/3)</dd>
             <dt>Texture</dt>
-            <dd>sablo-limoneuse</dd>
+            <dd id="texture">Sablo-limoneuse</dd>
             <dt>Structure</dt>
-            <dd>Grumeleuse</dd>
+            <dd id="structure">Grumeleuse</dd>
             <dt>Racines</dt>
-            <dd>Abondantes</dd>
+            <dd id="racines">Abondantes</dd>
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="etapes" aria-labelledby="titre-gestes">
-      <h2 id="titre-gestes">Creuser une fosse en cinq gestes</h2>
-      <div class="cartes-etapes">
-        <article class="carte-etape">
-          <h3>1. Choisir l'emplacement</h3>
-          <p>Prenez un endroit représentatif de la parcelle, loin des chemins, des arbres et des zones piétinées. Notez
-            sa position au GPS.</p>
-        </article>
-        <article class="carte-etape">
-          <h3>2. Creuser</h3>
-          <p>Ouvrez un trou rectangulaire dont une face reste verticale et intacte. Posez la terre de surface d'un côté
-            et la terre profonde de l'autre, pour reboucher dans le bon ordre.</p>
-        </article>
-        <article class="carte-etape">
-          <h3>3. Nettoyer la paroi</h3>
-          <p>Dégagez la face d'observation avec un couteau, sans la lisser, pour garder visible la structure du sol.</p>
-        </article>
-        <article class="carte-etape">
-          <h3>4. Décrire les horizons</h3>
-          <p>Repérez les limites entre couches. Pour chacune, notez la profondeur, la couleur, la texture au toucher, la
-            structure et les racines.</p>
-        </article>
-        <article class="carte-etape">
-          <h3>5. Prélever</h3>
-          <p>Prélevez les échantillons en commençant par le bas, pour ne pas salir les couches profondes avec la terre
-            de surface. Rebouchez ensuite la fosse.</p>
-        </article>
+    <section class="gestes" id="gestes">
+      <h2>Creuser une fosse en cinq gestes</h2>
+      <div class="gestes-grille">
+        <div aria-live="polite">
+          <h3 id="titre-geste">1. Choisir l'emplacement</h3>
+          <p id="texte-geste">Choisissez une zone représentative de la parcelle, loin des tas de terre, des passages
+            fréquents ou des endroits perturbés. Repérez un emplacement suffisamment dégagé pour creuser et observer
+            correctement le sol.</p>
+        </div>
+        <div class="pile">
+          <button type="button" class="vignette choisi" onclick="afficherGeste(0, this)">
+            <img src="../images/geste-1.png" alt="Geste 1"><span>1</span>
+          </button>
+          <button type="button" class="vignette" onclick="afficherGeste(1, this)">
+            <img src="../images/geste-2.png" alt="Geste 2"><span>2</span>
+          </button>
+          <button type="button" class="vignette" onclick="afficherGeste(2, this)">
+            <img src="../images/geste-3.png" alt="Geste 3"><span>3</span>
+          </button>
+          <button type="button" class="vignette" onclick="afficherGeste(3, this)">
+            <img src="../images/geste-4.png" alt="Geste 4"><span>4</span>
+          </button>
+          <button type="button" class="vignette" onclick="afficherGeste(4, this)">
+            <img src="../images/geste-5.png" alt="Geste 5"><span>5</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="video" aria-labelledby="titre-video">
-      <h2 id="titre-video" class="visuellement-cache">Capsule vidéo : réaliser une fosse pédologique</h2>
-      <video controls preload="none" poster="">
-        <source src="" type="video/mp4">
-        Votre navigateur ne peut pas lire cette vidéo.
+    <section class="film">
+      <video controls preload="metadata" poster="../images/video-fosse.jpg">
+        <source src="../videos/fosse.mp4" type="video/mp4">
       </video>
-      <button class="bouton-savoir-plus" type="button">En savoir plus</button>
+      <a class="bouton bouton-orange" href="analyses.html">En savoir plus</a>
     </section>
   </main>
 
