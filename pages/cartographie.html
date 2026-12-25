@@ -38,7 +38,7 @@
       <p class="hero-texte">Un GPS fixe les repères au sol. Un drone prend des centaines de photos en suivant des lignes
         parallèles. Un logiciel les assemble en une carte que l'on peut mesurer.</p>
       <div class="hero-boutons">
-        <a class="bouton" href="https://simulator.lumipaddrones.com/fr/play/drone/">Simulation de vol</a>
+        <a class="bouton" id="btn-carto" href="https://simulator.lumipaddrones.com/fr/play/drone/">Simulation de vol</a>
       </div>
     </section>
 
@@ -56,8 +56,9 @@
         <article class="carte-image carte-reperes">
           <img src="../images/GPS.jpg" alt="">
           <div class="carte-survol">
-            <h3>Relever des repères</h3>
-            <p>Avant ou pendant le vol, on mesure des points GPS précis (P1 à P5) aux coins du terrain. Ces repères
+            <h3 class="carto-text">Relever des repères</h3>
+            <p class="carto-text">Avant ou pendant le vol, on mesure des points GPS précis (P1 à P5) aux coins du
+              terrain. Ces repères
               permettent de placer la carte au bon endroit sur la Terre et de faire des mesures fiables (distances,
               surfaces).</p>
             <button class="bouton-savoir-plus" type="button" href="https://opendronemap.org/">En savoir plus</button>
@@ -66,8 +67,9 @@
         <article class="carte-image carte-plan-vol">
           <img src="../images/hero-cartographie.jpg" alt="">
           <div class="carte-survol">
-            <h3>Tracer le plan de vol</h3>
-            <p>Le drone suit un chemin en bandes parallèles. Plus le drone vole bas, plus l'image montre de petits
+            <h3 class="carto-text">Tracer le plan de vol</h3>
+            <p class="carto-text">Le drone suit un chemin en bandes parallèles. Plus le drone vole bas, plus l'image
+              montre de petits
               détails, mais il doit faire plus d'allers-retours et le vol dure plus longtemps.</p>
             <button class="bouton-savoir-plus" type="button" href="https://opendronemap.org/">En savoir plus</button>
           </div>
@@ -75,8 +77,9 @@
         <article class="carte-image carte-assemblage">
           <img src="../images/assemblage.jpg" alt="">
           <div class="carte-survol">
-            <h3>Assembler la carte</h3>
-            <p>Le drone prend des photos qui se chevauchent, les unes après les autres. Ce chevauchement évite les trous
+            <h3 class="carto-text">Assembler la carte</h3>
+            <p class="carto-text">Le drone prend des photos qui se chevauchent, les unes après les autres. Ce
+              chevauchement évite les trous
               dans l'image et aide l'ordinateur à reconnaître les mêmes endroits sur plusieurs photos. Un logiciel
               assemble toutes les photos pour créer une grande carte aérienne sur laquelle on peut mesurer la surface.
             </p>
@@ -94,8 +97,9 @@
         <article class="carte-image carte-hauteur">
           <img src="../images/hauteur de vol.jpg" alt="">
           <div class="carte-survol">
-            <h3>La hauteur de vol</h3>
-            <p>Elle détermine la distance entre le drone et le sol. Plus le drone vole haut, plus la surface couverte
+            <h3 class="carto-text">La hauteur de vol</h3>
+            <p class="carto-text">Elle détermine la distance entre le drone et le sol. Plus le drone vole haut, plus la
+              surface couverte
               par chaque photo est grande, mais moins de détails sont visibles.</p>
             <button class="bouton-savoir-plus" type="button" href="https://opendronemap.org/">En savoir plus</button>
           </div>
@@ -103,8 +107,9 @@
         <article class="carte-image carte-recouvrement">
           <img src="../images/recouvrement.png" alt="">
           <div class="carte-survol">
-            <h3>Le recouvrement frontal & latéral</h3>
-            <p>Le recouvrement frontal (80 %) correspond à la partie commune entre deux photos prises successivement. Le
+            <h3 class="carto-text">Le recouvrement frontal & latéral</h3>
+            <p class="carto-text">Le recouvrement frontal (80 %) correspond à la partie commune entre deux photos prises
+              successivement. Le
               recouvrement latéral (70 %) représente la partie commune entre les photos de deux lignes de vol voisines.
             </p>
             <button class="bouton-savoir-plus" type="button" href="https://opendronemap.org/">En savoir plus</button>
@@ -113,8 +118,9 @@
         <article class="carte-image carte-camera">
           <img src="../images/orientation.jpg" alt="">
           <div class="carte-survol">
-            <h3>L'orientation de la caméra</h3>
-            <p>La caméra doit être dirigée vers le sol (à 90°) pour prendre des photos verticales de la parcelle. Cette
+            <h3 class="carto-text">L'orientation de la caméra</h3>
+            <p class="carto-text">La caméra doit être dirigée vers le sol (à 90°) pour prendre des photos verticales de
+              la parcelle. Cette
               position permet de limiter les déformations liées à l'inclinaison et facilite la création d'une carte vue
               du dessus.</p>
             <button class="bouton-savoir-plus" type="button" href="https://opendronemap.org/">En savoir plus</button>

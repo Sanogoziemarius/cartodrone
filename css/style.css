@@ -63,6 +63,9 @@ img {
 main>section {
   padding: 3rem 1.25rem;
 }
+.carto-text{
+  color:black;
+}
 
 /* ===== EN-TÊTE ET MENU ===== */
 /*mise en place des éléments de la navbar et et du menu*/
@@ -144,9 +147,9 @@ avec le selecteur ::after(après)*/
   padding: 0.8rem 1.6rem;
   font: inherit;
   font-weight: bold;
-  color: white;
+  color: rgb(22, 17, 17);
   text-decoration: none;
-  background: #1db954;
+  background: #ededed;
   border: 0;
   border-radius: 4px;
   cursor: pointer;
@@ -154,6 +157,14 @@ avec le selecteur ::after(après)*/
     box-shadow 0.3s,
     background 0.3s;
 }
+
+ #btn-carto{
+  background-color: #3FE3F2;
+  color: rgb(19, 13, 13);
+  font-weight: bold;
+  padding: 15px 25px;
+  border: none;
+ }
 
 .bouton:hover {
   background: #17a04a;
@@ -167,7 +178,7 @@ avec le selecteur ::after(après)*/
   font-size: 0.9rem;
   font-weight: bold;
   color: #111;
-  background: #dcdcdc;
+  background: #fffefe;
   border: 0;
   border-radius: 6px;
   cursor: pointer;
@@ -537,7 +548,7 @@ hyphens: auto;
   text-align: center;
   font-size: 0.9rem;
   line-height: 1.45;
-  background: #1db954;
+  background: #3FE3F2;
   opacity: 0;
   transform: scale(0.96);
   pointer-events: none;
