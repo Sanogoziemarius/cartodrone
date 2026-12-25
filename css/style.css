@@ -48,6 +48,7 @@ h3 {
 
 p {
   margin: 0 0 1rem;
+
 }
 
 a {
@@ -333,7 +334,7 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
 }
 
 .carte h3 {
-  margin: 0;
+  margin: 0 auto;
 }
 
 .carte p {
@@ -502,6 +503,7 @@ hyphens: auto;
   gap: 1.5rem;
   max-width: 70rem;
   margin: 0 auto;
+
 }
 
 .carte-image {
@@ -546,6 +548,8 @@ hyphens: auto;
 .carte-survol h3,
 .carte-survol p {
   margin: 0;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .carte-image:hover .carte-survol {
@@ -741,7 +745,29 @@ textarea {
 .burger.actif span:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
 }
+/* ===== ALIGNEMENT DES ELEMENTS DE LA PAGE ===== */
+.en-tete {
+  left: 1.25rem;
+  right: 1.25rem;
+}
 
+main > section,
+.hero {
+  padding-inline: 1.25rem;
+}
+
+.cartes-categories,
+.cartes-images {
+  max-width: none;
+}
+
+.pied-de-page {
+  padding-inline: 1.25rem;
+}
+
+.pied-de-page::before {
+  width: auto;
+}
 
 /* ===== RESPONSIVE ===== */
 /*pour une ecran qui fais minimum 768px*/
