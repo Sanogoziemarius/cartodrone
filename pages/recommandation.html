@@ -7,6 +7,7 @@
   <meta name="description"
     content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et les apports à prévoir.">
   <title>Recommandation | CartoDrone</title>
+  <link rel="stylesheet" href="../css/style.css">
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
@@ -40,22 +41,71 @@
     </section>
 
     <section class="outil" aria-labelledby="titre-outil">
-      <h2 id="titre-outil" class="visuellement-cache">Choix de la culture</h2>
-      <div id="formulaire-reco" class="formulaire-reco">
-        <label for="culture">Culture</label>
-        <select id="culture" name="culture">
-          <option value="">Choisir une culture</option>
-          <option value="mais">Maïs</option>
-          <option value="manioc">Manioc</option>
-          <option value="igname">Igname</option>
-          <option value="arachide">Arachide</option>
-          <option value="riz">Riz pluvial</option>
-          <option value="tomate">Tomate</option>
-        </select>
-        <p id="erreur-reco" class="erreur" role="alert"></p>
-      </div>
+      <h2 id="titre-outil" class="visuellement-cache">Choix de la culture et résultat</h2>
 
-      <div id="resultat-reco" class="resultat-reco" aria-live="polite"></div>
+      <div class="outil-mise-en-page">
+        <form id="formulaire-recommandation" class="formulaire-recommandation" novalidate>
+          <label class="visuellement-cache" for="culture">Culture</label>
+          <select id="culture" name="culture" class="choix-culture">
+            <option value="">Choisir une culture</option>
+            <option value="mais">Maïs</option>
+            <option value="manioc">Manioc</option>
+            <option value="igname">Igname</option>
+            <option value="arachide">Arachide</option>
+            <option value="riz">Riz pluvial</option>
+            <option value="tomate">Tomate</option>
+          </select>
+
+          <div class="caracteristiques-sol" role="group" aria-labelledby="titre-sol">
+            <h3 id="titre-sol">Caractéristiques du sol</h3>
+            <p>Les champs contiennent les caractéristiques du sol de la parcelle. Modifiez-les pour tester un autre cas.
+            </p>
+
+            <div class="champs-sol">
+              <div class="champ">
+                <label for="sol-ph">pH eau</label>
+                <input id="sol-ph" name="ph" type="number" min="0" max="14" step="0.1" value="5.9">
+              </div>
+              <div class="champ">
+                <label for="sol-mo">Matière organique (%)</label>
+                <input id="sol-mo" name="matiere-organique" type="number" min="0" step="0.1" value="2.4">
+              </div>
+              <div class="champ">
+                <label for="sol-azote">Azote (kg N/ha)</label>
+                <input id="sol-azote" name="azote" type="number" min="0" step="1" value="65">
+              </div>
+              <div class="champ">
+                <label for="sol-phosphore">Phosphore (kg P2O5/ha)</label>
+                <input id="sol-phosphore" name="phosphore" type="number" min="0" step="1" value="28">
+              </div>
+              <div class="champ">
+                <label for="sol-potassium">Potassium (kg K2O/ha)</label>
+                <input id="sol-potassium" name="potassium" type="number" min="0" step="1" value="85">
+              </div>
+              <div class="champ">
+                <label for="sol-texture">Texture</label>
+                <select id="sol-texture" name="texture">
+                  <option value="sableuse">sableuse</option>
+                  <option value="sablo-limoneuse" selected>sablo-limoneuse</option>
+                  <option value="limoneuse">limoneuse</option>
+                  <option value="limono-argileuse">limono-argileuse</option>
+                  <option value="argileuse">argileuse</option>
+                </select>
+              </div>
+              <div class="champ">
+                <label for="sol-surface">Surface (ha)</label>
+                <input id="sol-surface" name="surface" type="number" min="0.01" step="0.1" value="2">
+              </div>
+            </div>
+          </div>
+
+          <p id="erreur-recommandation" class="erreur" role="alert"></p>
+        </form>
+
+        <div id="resultat-recommandation" class="resultat-recommandation" aria-live="polite">
+          <p>Choisissez une culture pour lancer le calcul.</p>
+        </div>
+      </div>
     </section>
   </main>
 
