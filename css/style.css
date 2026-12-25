@@ -1040,3 +1040,15 @@ textarea {
     border-radius: 8px;
   }
 }
+
+/* grand écran : 3 colonnes, le pH prend 2 lignes */
+@media (min-width: 48em) {
+  .elements {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .element-ph {
+    grid-row: span 2;
+  }
+}
+

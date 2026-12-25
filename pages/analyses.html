@@ -4,10 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et recommandation de cultures.">
-  <title>Analyse | CartoDrone</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <title>Analyses | CartoDrone</title>
+  <link rel="stylesheet" href="../css/style.css?v=8">
   <script src="../js/script.js" defer></script>
 </head>
 
@@ -15,9 +13,7 @@
   <header class="en-tete">
     <a class="logo" href="../index.html">CartoDrone</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
     <nav class="nav-bar" aria-label="Menu principal">
       <ul>
@@ -33,41 +29,49 @@
   </header>
 
   <main id="contenu">
-    <section class="hero hero-analyse">
+    <section class="hero hero-analyses">
       <h1>Les analyses du sol</h1>
       <p class="hero-texte">Des échantillons prélevés dans la fosse partent au laboratoire. Cinq mesures décrivent la
         fertilité de la parcelle.</p>
     </section>
 
-    <section class="resultats" aria-labelledby="titre-resultats">
-      <h2 id="titre-resultats">Les résultats</h2>
-      <p>L'analyse physico-chimique des échantillons prélevés donne des informations sur le pH, l'azote, le phosphore,
-        le potassium et la matière organique.</p>
-
-      <div class="photos-resultats">
-        <figure class="photo-ph">
-          <img src="" alt="Bandelette de mesure du pH plantée dans de la terre" width="400" height="500">
-          <figcaption>pH du sol</figcaption>
-        </figure>
-        <figure class="photo-azote">
-          <img src="" alt="Illustration de bactéries et de molécules d'azote autour d'une boule de terre" width="400"
-            height="250">
-          <figcaption>Azote (N)</figcaption>
-        </figure>
-        <figure class="photo-potassium">
-          <img src="" alt="Morceau de potassium dans une boîte de verre" width="400" height="250">
-          <figcaption>Potassium (K2O)</figcaption>
-        </figure>
-        <figure class="photo-phosphore">
-          <img src="" alt="Tas de poudre rouge de phosphore" width="400" height="250">
-          <figcaption>Phosphore (P2O5)</figcaption>
-        </figure>
-        <figure class="photo-matiere-organique">
-          <img src="" alt="Débris de feuilles et de matière organique en décomposition" width="400" height="250">
-          <figcaption>Matière organique</figcaption>
-        </figure>
+    <section class="resultats">
+      <h2>Les résultats</h2>
+      <p>Survole une image pour découvrir son rôle dans le sol.</p>
+      <div class="elements">
+        <article class="element element-ph" tabindex="0">
+          <img src="../images/analyse-ph.jpg" alt="pH du sol">
+          <h3>pH du sol</h3>
+          <p class="role">Il indique si le sol est acide ou basique. Il commande la disponibilité des éléments
+            nutritifs.</p>
+        </article>
+        <article class="element element-azote" tabindex="0">
+          <img src="../images/analyse-azote.jpg" alt="Azote (N)">
+          <h3>Azote (N)</h3>
+          <p class="role">Il fait pousser les tiges et les feuilles et leur donne leur couleur verte.</p>
+        </article>
+        <article class="element element-potassium" tabindex="0">
+          <img src="../images/analyse-potassium.jpg" alt="Potassium (K2O)">
+          <h3>Potassium (K2O)</h3>
+          <p class="role">Il aide la plante à gérer l'eau, à résister aux maladies et à donner de beaux fruits.</p>
+        </article>
+        <article class="element element-phosphore" tabindex="0">
+          <img src="../images/analyse-phosphore.jpg" alt="Phosphore (P2O5)">
+          <h3>Phosphore (P2O5)</h3>
+          <p class="role">Il développe les racines et favorise la floraison.</p>
+        </article>
+        <article class="element element-matiere" tabindex="0">
+          <img src="../images/analyse-matiere.jpg" alt="Matière organique">
+          <h3>Matière organique</h3>
+          <p class="role">Elle retient l'eau, nourrit la vie du sol et libère des éléments nutritifs.</p>
+        </article>
       </div>
-      <button id="voir-details-analyses" class="bouton-savoir-plus" type="button">En savoir plus</button>
+
+      <h3>L'échelle du pH</h3>
+      <div class="echelle"></div>
+      <div class="reperes"><span>0 : acide</span><span>7 : neutre</span><span>14 : basique</span></div>
+
+      <a class="bouton bouton-menthe" href="#">En savoir plus</a>
     </section>
   </main>
 
