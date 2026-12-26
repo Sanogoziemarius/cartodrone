@@ -28,8 +28,83 @@ boutonBurger.addEventListener("click", function () {
   boutonBurger.classList.toggle("actif");
   boutonBurger.setAttribute("aria-expanded", estOuvert);
 });
-// ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
+// ===== OUTIL DE RECOMMANDATION =====
+//  si le formulaire existe sur la page le bloc s'exécute
+document.querySelectorAll("#formulaire-recommandation").forEach(function (formulaire) {
+  const zone = document.querySelector("#resultat-recommandation");
+
+  // Lit la valeur d'un champ
+  function lire(id) {
+    return document.querySelector(id).value;
+  }
+
+  // Ajoute une ligne de texte dans la case blanche a droite
+  function ajouter(balise, texte, classe) {
+    const element = document.createElement(balise);
+    element.textContent = texte;
+    element.className = classe;
+    zone.append(element);
+  }
+
+  // Apport en kg : (besoin - sol) x surface et ne dois jamais être sous zero
+  function apport(besoin, id) {
+    return Math.max(0, besoin - Number(lire(id))) * Number(lire("#sol-surface"));
+  }
+
+  function afficher(culture) {
+    const ph = Number(lire("#sol-ph"));
+
+    // Contrôles des différents valeur 
+    const phBon = ph >= culture.phMin && ph <= culture.phMax;
+    const phProche = ph >= culture.phMin - 0.5 && ph <= culture.phMax + 0.5;
+    const textureBonne = culture.textures.includes(lire("#sol-texture"));
+    const moBonne = Number(lire("#sol-mo")) >= culture.matiereOrganiqueMin;
+
+    // mise en place du système de scoring. Score : 0 = déconseillée, 1 ou 2 = corrections, 3 = adaptée
+    const score = textureBonne * phProche * (1 + phBon + moBonne);
+    const classes = ["verdict-deconseille", "verdict-corrections", "verdict-corrections", "verdict-adapte"];
+    const titres = ["Culture déconseillée", "Possible avec corrections", "Possible avec corrections", "Culture adaptée"];
+    const oui = { true: "oui", false: "non" };
+
+    const n = apport(culture.azote, "#sol-azote");
+    const p = apport(culture.phosphore, "#sol-phosphore");
+    const k = apport(culture.potassium, "#sol-potassium");
+
+    // vider la boîte après chaque tour
+    zone.textContent = ""; 
+    ajouter("h3", culture.nom + " : " + titres[score], classes[score]);
+    ajouter("p", "pH favorable : " + oui[phBon], "");
+    ajouter("p", "Texture favorable : " + oui[textureBonne], "");
+    ajouter("p", "Matière organique suffisante : " + oui[moBonne], "");
+    ajouter("h4", "À ajouter pour " + lire("#sol-surface") + " ha", "");
+
+    // Quantité d'engrais = élément / teneur
+    ajouter("p", "Azote : " + n.toFixed(1) + " kg (urée : " + (n / engraisUsuels.azote.teneur).toFixed(1) + " kg)", "");
+    ajouter("p", "Phosphore : " + p.toFixed(1) + " kg (superphosphate triple : " + (p / engraisUsuels.phosphore.teneur).toFixed(1) + " kg)", "");
+    ajouter("p", "Potassium : " + k.toFixed(1) + " kg (chlorure de potassium : " + (k / engraisUsuels.potassium.teneur).toFixed(1) + " kg)", "");
+  }
+
+  function calculer() {
+    const champs = [lire("#sol-ph"), lire("#sol-mo"), lire("#sol-azote"),
+    lire("#sol-phosphore"), lire("#sol-potassium"), lire("#sol-surface")];
+
+    zone.textContent = "Choisissez une culture et remplissez tous les champs.";
+
+    // on garder la culture choisie, si aucun champ n'est vide, puis on l'affiche
+    besoinsCultures.filter(function (culture) {
+      return culture.id === lire("#culture") && !champs.includes("");
+    }).forEach(afficher);
+  }
+
+  // on recalcule à chaque choix ou saisie
+  formulaire.addEventListener("input", calculer);
+
+  // empêcher la page de recharge 
+  formulaire.addEventListener("submit", function (event) {
+    event.preventDefault();
+  });
+});
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
 
@@ -180,7 +255,7 @@ const gestes = [
 
 // Clic sur une couche pour afficher les infos de la fosse
 function afficherCouche(numero, bouton) {
-  const couche = couches[numero]; 
+  const couche = couches[numero];
 
   document.querySelector("#titre-couche").textContent = couche.titre;
   document.querySelector("#texte-couche").textContent = couche.texte;
@@ -208,4 +283,10 @@ function afficherGeste(numero, bouton) {
 
   document.querySelector(".vignette.choisi").classList.remove("choisi");
   bouton.classList.add("choisi");
-}
+};
+
+
+
+
+
+
