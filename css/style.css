@@ -1078,7 +1078,7 @@ textarea {
 /*le titre du hero  en rouge et le texte petit et en gras*/
 .hero-recommandation h1 {
   font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-  color: #d00000;
+  color: #f9f9f9;
 }
 
 .hero-recommandation .hero-texte {
