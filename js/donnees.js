@@ -52,8 +52,73 @@ const besoinsCultures = [
     textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"], // textures favorables
     aVerifier: true,                 // booléen : passez à false une fois les valeurs vérifiées
     source: "À compléter (fiche technique, cours AG4…)" // texte : d'où viennent ces valeurs
+  },
+  {
+    id: "manioc", 
+    nom: "Manioc",
+    phMin: 5, phMax: 7,
+    azote: 60, 
+    phosphore: 30, 
+    potassium: 100,
+    matiereOrganiqueMin: 1.5,
+    textures: ["sableuse", "sablo-limoneuse", "limoneuse"],
+    aVerifier: true, 
+  },
+  {
+    id: "igname",
+    nom: "Igname",
+    phMin: 5.5, 
+    phMax: 6.5,
+    azote: 60, 
+    phosphore: 40, 
+    potassium: 80, 
+    matiereOrganiqueMin: 2,
+    textures: ["sablo-limoneuse", "limoneuse"],
+    aVerifier: true
+  },
+  {
+    id: "arachide", 
+    nom: "Arachide",
+    phMin: 5.5, 
+    phMax: 7,
+    azote: 20, 
+    phosphore: 40, 
+    potassium: 40, 
+    matiereOrganiqueMin: 1.5,
+    textures: ["sableuse", "sablo-limoneuse"],
+    aVerifier: true
+  },
+  {
+    id: "riz", 
+    nom: "Riz pluvial",
+    phMin: 5, 
+    phMax: 6.5,
+    azote: 80, 
+    phosphore: 30, 
+    potassium: 40, 
+    matiereOrganiqueMin: 2,
+    textures: ["limoneuse", "limono-argileuse", "argileuse"],
+    aVerifier: true
+  },
+  {
+    id: "tomate",
+    nom: "Tomate",
+    phMin: 6, 
+    phMax: 6.8,
+    azote: 120, 
+    phosphore: 60, 
+    potassium: 150, 
+    matiereOrganiqueMin: 2.5,
+    textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"],
+    aVerifier: true
   }
-
-  // TODO : ajoutez vos cultures ici, avec exactement les mêmes champs et les mêmes unités.
-  // N'oubliez pas la virgule entre deux objets du tableau.
 ];
+
+// =====  LES ENGRAIS USUELS =====
+
+const engraisUsuels = {
+  azote:     { nom: "urée",                  teneur: 0.46 },
+  phosphore: { nom: "superphosphate triple", teneur: 0.46 },
+  potassium: { nom: "chlorure de potassium", teneur: 0.60 }
+};
+

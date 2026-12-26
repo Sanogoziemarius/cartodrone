@@ -242,6 +242,12 @@ les texte sur elle était illisible. donc nous avons appliquer un dégrader*/
   background-image: linear-gradient(rgba(5, 13, 22, 0.35), rgba(5, 13, 22, 0.7)), url("../images/hero-cartographie.jpg");
 }
 
+.hero-recommandation {
+  background-image: url("../images/hero-recommandation.jpg");
+}
+
+
+
 /*animation des texte d'entrer, faire passer une barre comme un reflet qui dévoile le texte*/
 .hero h1::after {
   content: "";
@@ -1068,6 +1074,227 @@ textarea {
   background: #7df5b6;
 }
 
+/*===== PAGE RECOMMANDATION =====*/
+/*le titre du hero  en rouge et le texte petit et en gras*/
+.hero-recommandation h1 {
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  color: #d00000;
+}
+
+.hero-recommandation .hero-texte {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/*fond vert de la section sous le hero*/
+.hero-recommandation~.outil {
+  color: #111;
+  background: #5a7a62;
+}
+
+/*le formulaire à gauche et le résultat à droite*/
+.outil-mise-en-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+/*panneau blanc à gauche*/
+.formulaire-recommandation {
+  padding: 1rem;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+/*la liste des cultures*/
+.choix-culture {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 2.5rem 0.9rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: white;
+  background-color: #1db954;
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8rem;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.choix-culture option {
+  color: #111;
+  background: white;
+}
+
+/*encadré caractéristiques du sol*/
+.caracteristiques-sol {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #444;
+}
+
+.caracteristiques-sol h3 {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.caracteristiques-sol p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+
+.champs-sol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  align-items: end;
+  margin-top: 1.25rem;
+}
+
+
+.champs-sol .champ {
+  margin-bottom: 0;
+}
+
+.champ label {
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.champ input,
+.champ select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 2.6rem;
+  padding: 0 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #111;
+  background: white;
+  border: 1px solid #333;
+  border-radius: 0;
+}
+
+/*message d'erreur en rouge foncé, caché quand il est vide*/
+.formulaire-recommandation .erreur {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #b00020;
+}
+
+.formulaire-recommandation .erreur:empty {
+  display: none;
+}
+
+/*boite blanche à droite : le résultat*/
+.resultat-recommandation {
+  padding: 1rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #111;
+  background: white;
+}
+
+.resultat-recommandation p {
+  margin: 0 0 0.75rem;
+}
+
+/*le contenu du résultat est écrit par le js*/
+.resultat-recommandation h3,
+.resultat-recommandation h4 {
+  margin: 0 0 0.5rem;
+}
+
+.resultat-recommandation h3 {
+  font-size: 1rem;
+}
+
+.resultat-recommandation h4 {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.resultat-recommandation ul {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.resultat-recommandation li {
+  margin-bottom: 0.6rem;
+}
+
+/*la couleur du verdict change selon la classe ajoutée par le js*/
+.verdict-adapte {
+  color: #1a7f3c;
+}
+
+.verdict-corrections {
+  color: #b35c00;
+}
+
+.verdict-deconseille {
+  color: #c00000;
+}
+
+/*petites pastilles devant chaque contrôle */
+.controles li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.controles li::before {
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  font-size: 0.7rem;
+  color: white;
+}
+
+.controle-ok::before {
+  content: "OK";
+  font-size: 0.6rem;
+  background: #1a7f3c;
+}
+
+.controle-attention::before {
+  content: "!";
+  background: #b35c00;
+}
+
+.controle-bloquant::before {
+  content: "X";
+  background: #c00000;
+}
+
+/*détail sous chaque apport*/
+.apports .detail {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.note {
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+
 /* ===== RESPONSIVE ===== */
 /*pour une ecran qui fais minimum 768px*/
 @media (min-width: 48em) {
@@ -1120,6 +1347,10 @@ textarea {
   .film video {
     width: 60%;
   }
+  .outil-mise-en-page {
+    grid-template-columns: 1fr 1fr;
+  }
+  
 }
 
 /*pour un ecran de largeur min 1024px*/
